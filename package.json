@@ -1,0 +1,15 @@
+{
+  "name": "schack",
+  "version": "1.0.0",
+  "description": "Schack i 3D – mot datorn eller en polare online",
+  "type": "module",
+  "private": true,
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node server/index.js",
+    "test": "node test/perft.mjs && node test/online.test.js",
+    "bundle": "esbuild src/main.js src/engine.js --bundle --minify --format=esm --outdir=public --entry-names=[name] && mv public/main.js public/app.js"
+  },
+  "dependencies": { "ws": "^8.18.0" },
+  "devDependencies": { "esbuild": "^0.25.0", "three": "^0.188.0" }
+}
